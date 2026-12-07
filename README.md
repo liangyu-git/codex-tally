@@ -38,7 +38,13 @@ brew install --cask liangyu-git/tap/codex-tally
 
 On older Homebrew versions, omit the `brew trust` line. The project's [Homebrew tap](https://github.com/liangyu-git/homebrew-tap) installs the packaged app. **Apple Silicon, macOS 14+**; no Xcode or API key needed. Launch **Codex Tally** from Applications; it appears in the menu bar.
 
-The current preview uses ad hoc signing and is not notarized by Apple. macOS may require approval in **System Settings → Privacy & Security** on first launch. The tap does not disable Gatekeeper or remove quarantine.
+The current preview uses ad hoc signing and is not notarized by Apple. If macOS says “Apple could not verify Codex Tally”:
+
+1. Click **Done** in the warning.
+2. Open **System Settings → Privacy & Security**, then scroll to **Security**.
+3. Find Codex Tally and click **Open Anyway**, then confirm.
+
+New preview versions may need approval again. This is a per-app approval; the tap does not disable Gatekeeper or remove quarantine. A paid Apple developer account is not required to use or build the app.
 
 ```sh
 brew upgrade --cask liangyu-git/tap/codex-tally

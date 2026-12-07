@@ -23,8 +23,5 @@ cask "codex-tally" do
     "~/Library/Preferences/org.codextally.app.plist",
   ]
 
-  caveats <<~EOS
-    This preview is ad hoc signed and is not notarized by Apple.
-    First launch may require approval in System Settings > Privacy & Security.
-  EOS
+@CAVEATS@
 end

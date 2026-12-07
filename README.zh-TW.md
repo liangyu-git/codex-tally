@@ -38,7 +38,13 @@ brew install --cask liangyu-git/tap/codex-tally
 
 較舊的 Homebrew 可省略 `brew trust` 這一行。專案的 [Homebrew tap](https://github.com/liangyu-git/homebrew-tap) 會安裝已封裝的 App。適用 **Apple Silicon、macOS 14+**，不需要 Xcode 或 API key。從「應用程式」開啟 **Codex Tally** 後，就會出現在選單列。
 
-目前預覽版採 ad hoc 簽章，尚未完成 Apple 公證；首次開啟時，macOS 可能需要你在「**系統設定 → 隱私權與安全性**」允許。安裝程序不會關閉 Gatekeeper 或移除隔離標記。
+目前預覽版採 ad hoc 簽章，尚未完成 Apple 公證。若看到「Apple 無法驗證 Codex Tally」：
+
+1. 先按 **Done／完成**。
+2. 開啟「**系統設定 → 隱私權與安全性**」，向下捲到「安全性」。
+3. 找到 Codex Tally，按 **Open Anyway／強制打開**，再確認開啟。
+
+新版預覽 App 可能需要再次允許。這只針對此 App；安裝程序不會關閉 Gatekeeper 或移除隔離標記。使用或從原始碼編譯都不需要付費 Apple 開發者帳號。
 
 ```sh
 brew upgrade --cask liangyu-git/tap/codex-tally

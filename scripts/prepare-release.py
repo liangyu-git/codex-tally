@@ -45,7 +45,19 @@ for artifact in artifacts:
     "".join(f"{digest}  {name}\n" for name, digest in checksums.items())
 )
 template = (root / "packaging/homebrew/codex-tally.rb.template").read_text()
+signature = subprocess.run(["codesign", "--display", "--verbose=4", str(app)], capture_output=True, text=True, check=True)
+developer_id = "Authority=Developer ID Application:" in signature.stderr
+ticket = subprocess.run(["xcrun", "stapler", "validate", str(app)], capture_output=True)
+disk_ticket = subprocess.run(["xcrun", "stapler", "validate", str(artifacts[0])], capture_output=True)
+notarized = developer_id and ticket.returncode == 0 and disk_ticket.returncode == 0
+caveats = "" if notarized else '''  caveats <<~EOS
+    This preview is not notarized by Apple.
+    If macOS blocks opening, click Done, then go to System Settings >
+    Privacy & Security and choose Open Anyway for Codex Tally.
+    New preview versions may require approval again.
+  EOS'''
 cask = template.replace("@VERSION@", version).replace("@SHA256@", checksums[artifacts[0].name])
+cask = cask.replace("\n@CAVEATS@\n", f"\n{caveats}\n" if caveats else "")
 destination = root / "dist/homebrew/codex-tally.rb"
 destination.parent.mkdir(parents=True, exist_ok=True)
 destination.write_text(cask)
