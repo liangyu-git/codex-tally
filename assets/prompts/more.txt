@@ -1,0 +1,4 @@
+Use case: logo-brand
+Asset type: one monochrome template glyph for a refined native macOS menu bar utility.
+Primary request: three circular dots aligned horizontally.
+Style: exceptionally clean optical icon design, consistent medium rounded monoline strokes, softly rounded line caps, simplified silhouette readable at 16 pixels. White solid strokes on pure black background, no color, no shading, no texture, no perspective, no tile, no border, no labels. Exactly one centered symbol. The symbol occupies 60 percent of the square, with generous equal empty margins. All background pixels pure black; symbol pure white. Do not add any other symbols, text, numbers, watermark or decoration.

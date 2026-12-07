@@ -1,0 +1,23 @@
+name: macOS checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test usage calculations and incremental index
+        run: python3 scripts/check.py && swift test
+      - name: Package native app
+        run: bash scripts/build-app.sh
+      - name: Verify native resources and file change updates
+        run: '"dist/Codex Tally.app/Contents/MacOS/CodexTally" --verify-runtime'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Codex-Tally-macOS
+          path: |
+            dist/*.zip
+            dist/*.dmg

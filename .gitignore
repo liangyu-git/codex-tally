@@ -1,0 +1,15 @@
+.build/
+.swiftpm/
+.DS_Store
+dist/
+.oil-ui/
+*.xcuserstate
+.env
+*.jsonl
+*.jsonl.zst
+__pycache__/
+*.pyc
+output/
+tmp/
+.env*
+*.key

@@ -1,0 +1,6 @@
+Use case: logo-brand
+Asset type: finished macOS app icon for Codex Tally, a private on-device token-usage menu bar utility.
+Primary request: Create one distinctive, exceptionally polished macOS icon. A sculpted translucent teal glass tally mark built from three ascending rounded vertical forms, subtly interleaved like stacked token layers. A quiet deep petrol squircle tile, restrained pale-aqua rim lighting, precise optical alignment. The center mark should still be instantly recognizable at 32 pixels.
+Style: premium contemporary macOS icon, tactile glass over satin anodized dark teal, clean dimensional studio rendering, minimal material transitions, crisp silhouette and generous negative space. Not a generic chart screenshot.
+Composition: exactly one icon, centered straight-on, full-bleed square 1024 by 1024. Outer squircle occupies 84 percent of canvas with equal margins; plain near-white outside the tile to allow clean local masking. The tile must have a clean continuous outline.
+Constraints: no letters, no text, no numbers, no watermark, no macOS interface, no shadows outside the tile, no robot, no sparkle star, no OpenAI logo, no CleanMyMac logo. Original identity. Teal, petrol, pale aqua only.
