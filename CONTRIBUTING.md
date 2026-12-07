@@ -17,6 +17,8 @@ Bundled rates are reviewed snapshots. To refresh them deliberately, run `python3
 
 Run `bash scripts/verify.sh` before submitting a change. It checks architecture rules, optimized assets and possible credential leaks, runs the tests, creates signed local packages, and exercises the native file-event pipeline. `--benchmark` provides a real-index sample; document the machine, interval and workload when sharing results.
 
+Use Conventional Commits (`feat: …`, `fix: …`, `docs: …`) for commit messages. See [Releasing](docs/RELEASING.md) for versioned packages and the Homebrew tap.
+
 To reproduce the README media, install `ffmpeg`, render `--render-preview .oil-ui/menu-bar-v2/previews --english`, then run `uv run --no-project --with pillow python scripts/make-demo.py`. The renderer uses hidden native windows at 2× scale; the GIF presents those view states with synthetic records. It is not a desktop recording or a frame-rate measurement.
 
 Generated artwork is committed under `Sources/CodexTally/Resources/`; prompts live in `assets/prompts/`. Builds must work without image API access or credentials. New raw generations can be normalized with `uv run --no-project --with pillow python scripts/process-assets.py`. The key used to create artwork must stay outside the repository and app bundle.

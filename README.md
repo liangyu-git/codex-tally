@@ -26,9 +26,30 @@ Customize tokens, estimated cost, all input, cached input, output, request count
 
 ## Install
 
+### With Homebrew
+
+On Homebrew 7 or newer, first add the tap and trust this cask:
+
+```sh
+brew tap liangyu-git/tap
+brew trust --cask liangyu-git/tap/codex-tally
+brew install --cask liangyu-git/tap/codex-tally
+```
+
+On older Homebrew versions, omit the `brew trust` line. The project's [Homebrew tap](https://github.com/liangyu-git/homebrew-tap) installs the packaged app. **Apple Silicon, macOS 14+**; no Xcode or API key needed. Launch **Codex Tally** from Applications; it appears in the menu bar.
+
+The current preview uses ad hoc signing and is not notarized by Apple. macOS may require approval in **System Settings → Privacy & Security** on first launch. The tap does not disable Gatekeeper or remove quarantine.
+
+```sh
+brew upgrade --cask liangyu-git/tap/codex-tally
+brew uninstall --cask codex-tally
+```
+
+Standard uninstall preserves preferences and the local usage index.
+
 ### With a packaged app
 
-1. Open the DMG for your Mac: `arm64` for Apple Silicon, `x86_64` for Intel.
+1. Download the Apple Silicon DMG from [Releases](https://github.com/liangyu-git/codex-tally/releases). Intel Macs can build from source below.
 2. Drag **Codex Tally** into **Applications**, then launch it.
 3. Click the chart icon in the menu bar. The app has no Dock icon.
 
@@ -94,6 +115,8 @@ bash scripts/verify.sh
 ```
 
 One command checks architecture boundaries and assets, runs the Swift tests, packages the app, then verifies filesystem-driven updates and native resources in-process. [The feature map](docs/VERIFICATION.md) connects visible behavior to the checks that cover it.
+
+Maintainers can follow the [release guide](docs/RELEASING.md) to create verified release assets and update the Homebrew cask.
 
 The app icon and application glyphs were generated with `gpt-image-2` and optimized into local assets. [Prompts](assets/prompts/) and [third-party notices](THIRD_PARTY_NOTICES.md) are included. Media can be reproduced with `--render-preview` and `scripts/make-demo.py`; see [Contributing](CONTRIBUTING.md).
 

@@ -26,9 +26,30 @@ macOS 原生選單列 App。查看 token、快取效率與清楚標示的 API �
 
 ## 安裝
 
+### 使用 Homebrew
+
+Homebrew 7 以上首次安裝，先加入 tap 並信任這個 cask：
+
+```sh
+brew tap liangyu-git/tap
+brew trust --cask liangyu-git/tap/codex-tally
+brew install --cask liangyu-git/tap/codex-tally
+```
+
+較舊的 Homebrew 可省略 `brew trust` 這一行。專案的 [Homebrew tap](https://github.com/liangyu-git/homebrew-tap) 會安裝已封裝的 App。適用 **Apple Silicon、macOS 14+**，不需要 Xcode 或 API key。從「應用程式」開啟 **Codex Tally** 後，就會出現在選單列。
+
+目前預覽版採 ad hoc 簽章，尚未完成 Apple 公證；首次開啟時，macOS 可能需要你在「**系統設定 → 隱私權與安全性**」允許。安裝程序不會關閉 Gatekeeper 或移除隔離標記。
+
+```sh
+brew upgrade --cask liangyu-git/tap/codex-tally
+brew uninstall --cask codex-tally
+```
+
+一般解除安裝會保留設定與本機用量索引。
+
 ### 拖曳安裝
 
-1. 開啟對應架構的 DMG：Apple Silicon 用 `arm64`，Intel 用 `x86_64`。
+1. 從 [Releases](https://github.com/liangyu-git/codex-tally/releases) 下載 Apple Silicon 的 DMG。Intel Mac 可依下方步驟從原始碼編譯。
 2. 把 **Codex Tally** 拖進 **Applications**，再開啟 App。
 3. 點右上方選單列的長條圖圖示。**Dock 不會出現圖示。**
 
@@ -82,5 +103,7 @@ bash scripts/verify.sh
 ```
 
 依序執行架構與資源檢查、Swift 測試、App 打包，以及原生資源與檔案事件更新驗證。
+
+維護者可參考[發佈指南](docs/RELEASING.md)，產生通過驗證的安裝包並更新 Homebrew cask。
 
 App 圖示與操作圖示由 `gpt-image-2` API 生成後最佳化，原始[提示詞](assets/prompts/)隨專案提供。開源採 MIT 授權；本專案與 OpenAI、ccusage、MacPaw 沒有隸屬關係。

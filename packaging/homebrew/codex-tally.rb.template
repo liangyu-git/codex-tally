@@ -1,0 +1,30 @@
+cask "codex-tally" do
+  version "@VERSION@"
+  sha256 "@SHA256@"
+
+  url "https://github.com/liangyu-git/codex-tally/releases/download/v#{version}/Codex-Tally-macOS-arm64.dmg"
+  name "Codex Tally"
+  desc "Menu bar app for local Codex usage and API cost estimates"
+  homepage "https://github.com/liangyu-git/codex-tally"
+
+  livecheck do
+    skip "Preview releases are updated manually"
+  end
+
+  depends_on arch: :arm64
+  depends_on macos: :sonoma
+
+  app "Codex Tally.app"
+
+  uninstall quit: "org.codextally.app"
+
+  zap trash: [
+    "~/Library/Application Support/CodexTally",
+    "~/Library/Preferences/org.codextally.app.plist",
+  ]
+
+  caveats <<~EOS
+    This preview is ad hoc signed and is not notarized by Apple.
+    First launch may require approval in System Settings > Privacy & Security.
+  EOS
+end
